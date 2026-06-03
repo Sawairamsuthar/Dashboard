@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.main_first{
+    height:100vh;
+    display:flex;
+    background:#eae6ea;
+}
+
+
+aside{
+    width:250px;
+    background:#fff;
+    padding:10px;
+}
+
+.main_section{
+    flex:1;
+    padding:0px 10px;
+}
+
+.linkcnt{
+    list-style:none;
+}
+
+.linkcnt li{
+    padding:15px;
+    background:#dfdfdf;
+    margin-bottom:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.linkcnt li:hover{
+   
+   
+    transition: 0.3s;
+    font-weight: 500;
+     color: #6c2bd9;
+      background:#bfbfbf;
+}
+
+/* /////////////////////
+ */
+ /* ── RIGHT SIDE ── */
+    .right-side {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      /* background: #fff; */
+      border-bottom: 2px solid #6c2bd9;
+      padding: 0 2px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      margin: 10px 0px;
+
+
+      /* background: #000; */
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #6c2bd9;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .search-box {
+      padding: 7px 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      color: #555;
+      outline: none;
+      width: 200px;
+      background: #fafafa;
+    }
+    .search-box:focus { border-color: #6c2bd9; }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #6c2bd9;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      flex: 1;
+      padding: 0px 1px 40px;
+    }
+
+    /* ── STAT CARDS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .val-purple { color: #6c2bd9; }
+    .val-green  { color: #22a06b; }
+    .val-blue   { color: #1a73e8; }
+    .val-red    { color: #e53935; }
+
+    /* ── CARD ── */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #6c2bd9;
+      padding: 16px 22px 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr { background: #f7f3ff; }
+
+    th {
+      text-align: left;
+      padding: 11px 22px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #333;
+      border-bottom: 1px solid #ede9f7;
+    }
+
+    td {
+      padding: 14px 22px;
+      font-size: 0.875rem;
+      color: #444;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #faf8ff; }
+
+    .status-active  { color: #22a06b; font-weight: 600; }
+    .status-pending { color: #f5a623; font-weight: 600; }
+
+    /* ── ACTION BUTTONS ── */
+    .actions-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 16px 22px 20px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .btn {
+      padding: 12px 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      transition: opacity 0.15s, transform 0.1s;
+      text-align: center;
+    }
+    .btn:hover  { opacity: 0.88; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-purple { background: #8b35f0; }
+    .btn-blue   { background: #1a73e8; }
+    .btn-green  { background: #22a06b; }
+    .btn-red    { background: #e53935; }
+
+    /* ── PROFILE CARD ── */
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 22px;
+    }
+
+    .profile-pic {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .profile-pic svg { width: 66px; height: 66px; display: block; }
+
+    .profile-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #6c2bd9;
+      margin-bottom: 3px;
+    }
+
+    .profile-role {
+      font-size: 0.82rem;
+      color: #888;
+      margin-bottom: px;
+    }
+
+    .btn-edit-profile {
+      padding: 8px 18px;
+      border-radius: 6px;
+      background: #6c2bd9;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-edit-profile:hover { background: #5a1fbb; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #888;
+      padding: 16px;
+      background: #fff;
+      border-top: 1px solid #eee;
+      flex-shrink: 0;
+    }
+</style>
+</head>
+
+<body>
+
+<main class="main_first"> 
+
+    <aside>
+
+        <h1 class="nav-logo " style="padding-bottom: 1.5rem;">Dashboard</h1>
+
+        <ul class="linkcnt">
+            <li class="products">Products</li>
+            <li class="emp">Employee List</li>
+        </ul>
+
+    </aside>
+
+    <section class="main_section">
+        <h1 style="padding: 50px;">Welcome</h1>
+    </section>
+
+</main>
+
+<script>
+
+let main_section = document.querySelector('.main_section');
+
+let products = document.querySelector('.products');
+
+let emp = document.querySelector('.emp');
+
+products.addEventListener('click', () => {
+
+    main_section.innerHTML = `
+        <div class="right-side">
+
+    <!-- NAVBAR -->
+    <nav>
+      <div class="nav-logo">Dashboard</div>
+      <div class="nav-right">
+        <input class="search-box" type="text" placeholder="Search...">
+        <div class="avatar-circle">SR</div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Users</div>
+          <div class="stat-value val-purple">1,240</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Revenue</div>
+          <div class="stat-value val-green">$24,500</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">New Orders</div>
+          <div class="stat-value val-blue">320</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending Tickets</div>
+          <div class="stat-value val-red">12</div>
+        </div>
+      </div>
+
+      <!-- USER LIST -->
+      <div class="card">
+        <div class="card-title">User List</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>John Doe</td>
+              <td>john@example.com</td>
+              <td>Admin</td>
+              <td><span class="status-active">Active</span></td>
+            </tr>
+            <tr>
+              <td>Jane Smith</td>
+              <td>jane@example.com</td>
+              <td>Editor</td>
+              <td><span class="status-pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="actions-row">
+          <button class="btn btn-purple">Add User</button>
+          <button class="btn btn-blue">Export Data</button>
+          <button class="btn btn-green">Generate Report</button>
+          <button class="btn btn-red">Delete Records</button>
+        </div>
+      </div>
+
+      <!-- PROFILE CARD -->
+      <div class="card">
+        <div class="profile-card">
+          <div class="profile-pic">
+           <img src="data:image/jpeg;base64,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" alt="Profile Picture">
+            
+            
+            </svg>
+          </div>
+          <div>
+            <div class="profile-name">Modi</div>
+            <div class="profile-role">Prime Minister</div>
+            <button class="btn-edit-profile">Edit Profile</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>© 2025 AdminPanel. All rights reserved.</footer>
+  </div>
+</div>
+    `;
+
+});
+
+emp.addEventListener('click', () => {
+
+    main_section.innerHTML = `
+        <div style="padding: 20px;">
+            <h1>Employee</h1>
+            <p>This is employee data.</p>
+        </div>
+    `;
+
+});
+
+</script>
+
+</body>
+</html>
